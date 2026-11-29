@@ -88,6 +88,11 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .auth-form > * + * { margin-top: 16px; }
 .auth-form label { font-size: 13px; }
 .auth-form input { padding: 12px 15px; font-size: 16px; }
+.password-field { position: relative; }
+.password-field input { width: 100%; padding-right: 44px; box-sizing: border-box; }
+.password-toggle { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; background: transparent; border: none; color: var(--muted, #666); cursor: pointer; border-radius: 6px; }
+.password-toggle:hover { color: var(--ink, #111); background: rgba(0,0,0,0.05); }
+.password-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; margin-bottom: 28px; }
 .auth-tabs a { text-align: center; color: var(--ink); font-weight: 700; font-size: 14px; padding: 9px 0; border-radius: 999px; }
 .auth-tabs a:hover { text-decoration: none; color: var(--accent); }
