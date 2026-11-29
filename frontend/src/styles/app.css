@@ -1,10 +1,12 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.5; }
 
-/* Hide the "Powered by Netlify" badge that Netlify injects on *.netlify.app sites. */
+/* Hide any "Powered by Netlify" / Netlify branding injected on *.netlify.app sites. */
 #netlify-badge, .netlify-badge,
-a[href*="netlify.com/?utm"],
-a[href*="netlify.app"][href*="utm_"] { display: none !important; }
+[id*="netlify"][class*="badge"],
+a[href*="netlify.com"],
+a[href*="netlify.app"][href*="utm_"],
+div[class*="netlify"] { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
