@@ -55,7 +55,15 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration c = new CorsConfiguration();
-        c.setAllowedOrigins(List.of("http://localhost:5173"));   // Vite dev server
+        String extra = System.getenv("APP_CORS_ORIGINS");
+        List<String> origins = new java.util.ArrayList<>(List.of("http://localhost:5173"));
+        if (extra != null && !extra.isBlank()) {
+            for (String o : extra.split(",")) {
+                String trimmed = o.trim();
+                if (!trimmed.isEmpty()) origins.add(trimmed);
+            }
+        }
+        c.setAllowedOrigins(origins);
         c.setAllowedMethods(List.of("GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"));
         c.setAllowedHeaders(List.of("*"));
         c.setAllowCredentials(true);
