@@ -10,9 +10,9 @@ import { useI18n } from '../i18n/I18nContext'
 import type { Dict } from '../i18n/en'
 import { categoryColor } from '../categoryColors'
 
-/** 2100 → "2 100" — the space-grouped style used for денари. */
+/** 2100 → "2 100" - the space-grouped style used for денари. */
 export const formatDen = (n: number | null | undefined) =>
-  n == null ? '—' : Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+  n == null ? '-' : Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
 
 function greeting(t: Dict) {
   const h = new Date().getHours()
@@ -85,7 +85,7 @@ export default function RequesterDashboard() {
               <div className="stat"><span>{t.dash.completedCount}</span><strong>{data.stats.completedCount}</strong></div>
               <div className="stat">
                 <span>{t.dash.yourRating}</span>
-                <strong className="accent">{data.stats.ratingCount > 0 ? data.stats.ratingAvg.toFixed(1) : '—'}</strong>
+                <strong className="accent">{data.stats.ratingCount > 0 ? data.stats.ratingAvg.toFixed(1) : '-'}</strong>
               </div>
             </div>
           </section>

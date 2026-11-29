@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, NavLink, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
-import NeighbourhoodScene from '../components/NeighbourhoodScene'
+import HelperCards from '../components/HelperCards'
 import { useI18n } from '../i18n/I18nContext'
 import { NeighbourhoodInput } from '../components/NeighbourhoodInput'
 import type { SignupRole } from '../api/types'
@@ -53,8 +53,9 @@ export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
         <div>
           <h1>{t.auth.heroTitle}</h1>
           <p>{t.auth.heroSub}</p>
+          <HelperCards captions={t.auth.helperCaptions} label={t.auth.sceneAlt} />
         </div>
-        <NeighbourhoodScene className="auth-scene" label={t.auth.sceneAlt} />
+        <div />
       </section>
 
       <section className="auth-panel">

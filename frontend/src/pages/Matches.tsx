@@ -123,7 +123,7 @@ export default function Matches() {
                     {m.ratingCount > 0
                       ? <><strong>★ {m.ratingAvg.toFixed(1)}</strong><span>{t.matches.ratings(m.ratingCount)}</span></>
                       : <span className="pill grey">{t.matches.newGiver}</span>}
-                    <span>{neighbourhoodLabel(m.neighbourhood, lang) || '—'}{m.km != null && ` · ${t.matches.km(m.km)}`}</span>
+                    <span>{neighbourhoodLabel(m.neighbourhood, lang) || '-'}{m.km != null && ` · ${t.matches.km(m.km)}`}</span>
                     {m.completedCount > 0 && <span>{t.matches.done(m.completedCount)}</span>}
                   </div>
                   {m.bio && <p className="match-bio">{m.bio}</p>}

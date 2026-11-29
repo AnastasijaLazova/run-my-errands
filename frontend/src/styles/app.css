@@ -4,7 +4,7 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 .header { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
-.header-inner { max-width: 1240px; margin: 0 auto; box-sizing: content-box; padding: 12px clamp(20px, 4vw, 64px); display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+.header-inner { max-width: none; margin: 0; box-sizing: border-box; padding: 12px clamp(20px, 4vw, 64px); display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; color: var(--accent); }
 .brand:hover { text-decoration: none; }
 .brand-logo { width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 15px; }
@@ -55,7 +55,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .price { font-weight: 700; }
 .narrow { max-width: 420px; margin: 40px auto; }
 
-/* Auth (sign in / create account) — split screen */
+/* Auth (sign in / create account) - split screen */
 .auth { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
 /* Hero matches the landing page's lime. */
 .auth-hero { background: var(--accent); color: #fff; padding: 56px 60px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
@@ -64,13 +64,19 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .auth-logo { width: 38px; height: 38px; border-radius: 10px; background: #fff; color: var(--accent); display: grid; place-items: center; font-size: 17px; letter-spacing: 0; }
 .auth-hero h1 { font-size: clamp(34px, 4.2vw, 62px); line-height: 1.04; letter-spacing: -0.04em; font-weight: 800; margin: 0 0 32px; max-width: 680px; text-wrap: balance; }
 .auth-hero p { color: rgba(255, 255, 255, 0.88); font-size: 18px; line-height: 1.65; max-width: 500px; margin: 0; text-wrap: pretty; }
-.auth-scene { width: 100%; max-width: 640px; height: auto; display: block; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.18)); }
+.helper-cards { display: flex; justify-content: center; align-items: flex-end; max-width: 640px; margin-top: 44px; padding: 8px 12px; }
+.helper-card { --tilt: 0deg; --drop: 0px; position: relative; flex: 0 1 170px; min-width: 0; margin: 0 -10px; padding: 8px 8px 12px; background: #fff; border-radius: 18px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22); transform: translateY(var(--drop)) rotate(var(--tilt)); transition: transform 0.25s ease; }
+.helper-card:nth-child(1) { --tilt: -7deg; --drop: 8px; }
+.helper-card:nth-child(2) { --tilt: -2deg; --drop: -10px; }
+.helper-card:nth-child(3) { --tilt: 2deg; --drop: 8px; }
+.helper-card:nth-child(4) { --tilt: 7deg; --drop: -10px; }
+.helper-card:hover { z-index: 1; transform: translateY(-12px) rotate(0deg) scale(1.06); }
+.helper-card svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+.helper-card figcaption { margin-top: 8px; text-align: center; color: var(--deep); font-weight: 800; font-size: 14px; letter-spacing: -0.01em; }
 .scene-tail { transform-box: fill-box; transform-origin: 100% 100%; animation: scene-wag 0.45s ease-in-out infinite alternate; }
-.scene-cloud { animation: scene-drift 9s ease-in-out infinite alternate; }
-.scene-cloud-slow { animation-duration: 13s; }
 @keyframes scene-wag { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
-@keyframes scene-drift { to { transform: translateX(26px); } }
-@media (prefers-reduced-motion: reduce) { .scene-tail, .scene-cloud { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .scene-tail { animation: none; } .helper-card { transition: none; } }
+@media (max-width: 520px) { .helper-card { margin: 0 -6px; padding: 5px 5px 8px; border-radius: 12px; } .helper-card figcaption { font-size: 11px; } }
 .auth-panel { position: relative; display: grid; place-items: center; padding: 40px 24px; }
 .auth-lang { position: absolute; top: 20px; right: 24px; border-radius: 999px; font-weight: 800; font-size: 13px; }
 .auth-form { width: 100%; max-width: 410px; }
@@ -88,6 +94,20 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   .auth { grid-template-columns: 1fr; }
   .auth-hero { padding: 32px 20px; gap: 24px; }
   .auth-hero h1 { font-size: 32px; }
+}
+/* On phones the hero collapses to a compact banner showing just the brand
+   logo — no title, no subtitle, no illustration — so the sign-in form is the
+   first thing you see. */
+@media (max-width: 640px) {
+  .auth { min-height: auto; }
+  .auth-hero { padding: 22px 20px; gap: 0; min-height: 0; justify-content: center; align-items: center; border-radius: 0 0 28px 28px; }
+  .auth-hero > div, .auth-hero h1, .auth-hero p, .helper-cards { display: none; }
+  .auth-brand { align-self: center; font-size: 20px; gap: 10px; }
+  .auth-logo { width: 36px; height: 36px; font-size: 16px; }
+  .auth-panel { padding: 28px 20px 32px; place-items: start center; }
+  .auth-lang { top: 14px; right: 16px; padding: 6px 12px; font-size: 12px; }
+  .auth-form { max-width: 440px; }
+  .auth-tabs { margin-bottom: 20px; }
 }
 
 /* Link styled as a button (Post a favor / Open) */
@@ -276,7 +296,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   .cat-name { flex-basis: calc(100% - 48px); }
 }
 
-/* Neighbourhood combobox — dropdown spans the full width of its field */
+/* Neighbourhood combobox - dropdown spans the full width of its field */
 .combo { position: relative; }
 .combo input { padding-right: 36px; }
 .combo-toggle { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); border: 0; background: none; padding: 4px 8px; color: var(--muted); font-size: 14px; line-height: 1; }
@@ -589,7 +609,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   .chat-hint { display: none; }
 }
 
-/* Browse open requests — hero, category chips, card grid */
+/* Browse open requests - hero, category chips, card grid */
 .browse-hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; background: var(--lime); border-radius: 24px; padding: 32px 36px; }
 .browse-hero h1 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 10px; color: var(--deep); }
 .browse-hero p { margin: 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: #3F4F2A; }
@@ -606,7 +626,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .browse-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .browse-price { font-size: 19px; font-weight: 800; color: #4F6B10; white-space: nowrap; }
 .browse-snippet { font-size: 14px; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-/* Details dialog — pops up over the list */
+/* Details dialog - pops up over the list */
 .browse-backdrop { background: rgba(16, 36, 28, .35); backdrop-filter: blur(4px); animation: browse-fade .18s ease-out; }
 .browse-backdrop .browse-detail { animation: browse-pop .22s cubic-bezier(.2, .9, .3, 1.2); }
 @keyframes browse-fade { from { opacity: 0; } }
@@ -632,3 +652,120 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .browse-empty h2 { margin: 0 0 8px; font-size: 22px; color: var(--deep); }
 .browse-empty p { margin: 0 auto; max-width: 420px; color: var(--muted); line-height: 1.55; }
 @media (max-width: 640px) { .browse-hero { padding: 24px 20px; } }
+
+/* ---- Mobile polish: tightens layouts, type scale and spacing under 640px.
+   Everything here is scoped to narrow screens so the web layout is untouched. ---- */
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  h1 { font-size: 22px; }
+  h2 { font-size: 17px; margin: 20px 0 8px; }
+
+  .container { padding-left: 16px; padding-right: 16px; }
+
+  /* Cards sit flush to the edges, no need for the extra 18px inset. */
+  .card { padding: 14px 14px; border-radius: 14px; }
+
+  /* Requester hero */
+  .hero-card { padding: 20px; gap: 20px; border-radius: 18px; margin-bottom: 20px; }
+  .hero-title { margin: 10px 0 8px; }
+  .hero-sub { font-size: 14px; margin-bottom: 16px; }
+  .stat { padding: 12px 14px; border-radius: 12px; }
+  .stat strong { font-size: 22px; }
+
+  /* Requester request list */
+  .request-row { padding: 14px; gap: 12px; }
+  .request-price { font-size: 16px; }
+  .tile { width: 40px; height: 40px; font-size: 15px; }
+
+  /* Giver dashboard */
+  .gdash-head { gap: 12px; margin-bottom: 16px; }
+  .gdash-stats { gap: 10px; margin-bottom: 20px; }
+  .gdash-stat { padding: 16px; border-radius: 14px; }
+  .gdash-stat strong { font-size: 28px; }
+  .gdash-subsection { margin-top: 20px; }
+  .incoming { padding: 16px; }
+  .incoming-top { flex-wrap: wrap; }
+  .incoming-name { font-size: 16px; }
+  .incoming-price strong { font-size: 18px; }
+  .incoming-actions { grid-template-columns: 1fr; }
+  .incoming-actions button { padding: 10px 18px; font-size: 15px; }
+  .listing-card { padding: 20px; border-radius: 16px; }
+
+  /* Side cards (become-a-giver, etc.) */
+  .side-card { padding: 18px; }
+
+  /* Post favor */
+  .post-head { margin-bottom: 18px; }
+  .post-head p { font-size: 14px; }
+  .post-card { padding: 18px; }
+  .price-big { font-size: 40px; margin: 6px 0 14px; }
+  .price-big span { font-size: 15px; }
+  .post-actions { flex-direction: column; }
+  .post-actions > * { width: 100%; padding: 12px 20px; font-size: 15px; }
+
+  /* Matches */
+  .matches-head { margin-bottom: 12px; }
+  .match-card { padding: 16px; gap: 14px; }
+  .match-avatar { width: 52px; height: 52px; font-size: 18px; }
+  .match-name { font-size: 16px; }
+  .match-price { font-size: 22px; }
+  .match-price span { font-size: 14px; }
+
+  /* Booking detail */
+  .profile-card { padding: 20px; }
+  .profile-section { padding: 18px 20px; }
+  .profile-bio { font-size: 14px; margin-top: 16px; }
+  .profile-price .match-price { font-size: 24px; }
+  .booking-side { padding: 20px; }
+  .booking-side h3 { font-size: 19px; }
+
+  /* Progress tracker */
+  .track-card { padding: 20px; }
+  .steps { grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 16px 0 12px; }
+  .steps li { font-size: 11px; }
+  .track-box { padding: 18px; }
+
+  /* Settings */
+  .settings-id { padding: 18px 20px; gap: 14px; }
+  .settings-avatar { width: 54px; height: 54px; font-size: 20px; }
+  .settings-id strong { font-size: 18px; }
+
+  /* Notifications */
+  .notif { padding: 14px 16px; gap: 12px; }
+  .notif-avatar { width: 40px; height: 40px; font-size: 14px; }
+
+  /* Browse */
+  .browse-hero h1 { margin-bottom: 8px; }
+  .browse-hero p { font-size: 14px; }
+  .browse-card { padding: 16px; gap: 12px; min-height: 0; }
+  .browse-glyph { width: 44px; height: 44px; font-size: 17px; border-radius: 12px; }
+  .browse-main strong { font-size: 16px; }
+  .browse-price { font-size: 17px; }
+  .browse-detail { padding: 22px; border-radius: 20px; }
+  .browse-detail h2 { font-size: 20px; }
+
+  /* Modal (payments etc.) */
+  .modal { padding: 20px; max-height: calc(100dvh - 32px); }
+  .modal h2 { font-size: 18px; }
+  .pay-form-row { grid-template-columns: 1fr; }
+
+  /* Combobox (neighbourhood picker) */
+  .combo-list { max-height: 240px; }
+
+  /* Helper cards tucked under the auth hero shrink one more notch on the smallest screens. */
+  .helper-cards { margin-top: 24px; }
+}
+
+/* Very narrow phones (≤380px): shave a little more padding and type. */
+@media (max-width: 380px) {
+  .container { padding-left: 12px; padding-right: 12px; }
+  h1 { font-size: 20px; }
+  .hero-title { font-size: 26px; }
+  .gdash-title, .matches-title { font-size: 24px; }
+  .price-big { font-size: 34px; }
+  .stat strong { font-size: 20px; }
+  .gdash-stat strong { font-size: 24px; }
+  .match-card { padding: 14px; }
+  .match-avatar { width: 46px; height: 46px; font-size: 16px; }
+}
+

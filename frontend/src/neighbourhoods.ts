@@ -1,4 +1,4 @@
-// Suggestions for the neighbourhood field — free text is still allowed, this just keeps spelling consistent.
+// Suggestions for the neighbourhood field - free text is still allowed, this just keeps spelling consistent.
 // The Macedonian name is what gets stored; the English one is only for display.
 export const SKOPJE_NEIGHBOURHOODS: { mk: string; en: string }[] = [
   { mk: 'Аеродром', en: 'Aerodrom' }, { mk: 'Автокоманда', en: 'Avtokomanda' }, { mk: 'Бит Пазар', en: 'Bit Pazar' },
@@ -14,7 +14,7 @@ export const SKOPJE_NEIGHBOURHOODS: { mk: string; en: string }[] = [
   { mk: 'Центар', en: 'Centar' }, { mk: 'Чаир', en: 'Chair' }, { mk: 'Шуто Оризари', en: 'Shuto Orizari' },
 ]
 
-/** Loose form for comparing: lower case, no diacritics, and "sh"/"š" both become "s" — so "Karpos", "Karpoš" and "Karposh" match. */
+/** Loose form for comparing: lower case, no diacritics, and "sh"/"š" both become "s" - so "Karpos", "Karpoš" and "Karposh" match. */
 export function normalizeNeighbourhood(s: string) {
   return s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
     .replace(/dzh/g, 'dz').replace(/([szc])h/g, '$1').replace(/([gk])j/g, '$1').replace(/\s+/g, ' ')

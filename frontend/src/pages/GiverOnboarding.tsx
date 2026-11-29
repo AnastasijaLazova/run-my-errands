@@ -27,7 +27,7 @@ export default function GiverOnboarding() {
     giversApi.get(me.id).then((p) => {
       setChosen(p.categories.map((c) => ({ categoryId: c.categoryId, price: String(Math.round(Number(c.price))) })))
       setBio(p.bio ?? '')
-    }).catch(() => { /* no profile yet — start empty */ })
+    }).catch(() => { /* no profile yet - start empty */ })
   }, [me?.id, me?.giver])
 
   const byId = new Map((categories.data ?? []).map((c) => [c.id, c]))
@@ -75,7 +75,7 @@ export default function GiverOnboarding() {
                 <label className="price-input">
                   <input
                     type="number" min={1} step={1} required value={x.price} onChange={(e) => setPrice(c.id, e.target.value)}
-                    aria-label={`${name(c)} — ${t.onboard.price}`}
+                    aria-label={`${name(c)} - ${t.onboard.price}`}
                   />
                   <span>{t.dash.den}</span>
                 </label>

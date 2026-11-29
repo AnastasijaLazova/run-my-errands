@@ -156,7 +156,7 @@ export default function BookingDetail() {
                 <span className="eyebrow-text">{t.booking.contact}</span>
                 {revealed && contact.data
                   ? <div><strong>{contact.data.displayName}</strong>
-                      {contact.data.phone ? <a className="phone" href={`tel:${contact.data.phone}`}>{contact.data.phone}</a> : <div className="muted">—</div>}
+                      {contact.data.phone ? <a className="phone" href={`tel:${contact.data.phone}`}>{contact.data.phone}</a> : <div className="muted">-</div>}
                     </div>
                   : <p className="muted small">{t.booking.contactHidden}</p>}
               </div>

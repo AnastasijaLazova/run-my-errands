@@ -100,11 +100,11 @@ export default function GiverDashboard() {
               <div className="card gdash-stat"><span>{t.gdash.favorsDone}</span><strong>{stats.completedCount}</strong></div>
               <div className="card gdash-stat">
                 <span>{t.gdash.avgRating}</span>
-                <strong>{stats.ratingCount > 0 ? Number(stats.ratingAvg).toFixed(1) : '—'}</strong>
+                <strong>{stats.ratingCount > 0 ? Number(stats.ratingAvg).toFixed(1) : '-'}</strong>
               </div>
               <div className="card gdash-stat">
                 <span>{t.gdash.acceptRate}</span>
-                <strong>{stats.acceptRate != null ? `${stats.acceptRate}%` : '—'}</strong>
+                <strong>{stats.acceptRate != null ? `${stats.acceptRate}%` : '-'}</strong>
               </div>
               <div className="card gdash-stat">
                 <span>{t.gdash.earned}</span>

@@ -13,7 +13,7 @@ type Props = {
 }
 
 // Replaces <datalist>: the dropdown matches the field's width, and opening it shows the full list
-// even when a value is already filled in — filtering only kicks in once the user starts typing.
+// even when a value is already filled in - filtering only kicks in once the user starts typing.
 // Names are shown in the current language; `value`/`onChange` always carry the stored (Macedonian) name.
 export function NeighbourhoodInput({ value, onChange, id, className, placeholder, ariaLabel, required }: Props) {
   const [open, setOpen] = useState(false)

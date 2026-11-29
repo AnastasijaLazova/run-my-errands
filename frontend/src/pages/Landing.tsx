@@ -56,6 +56,11 @@ export default function Landing() {
   const [selKey, setSelKey] = useState('laundry')
   const [price, setPrice] = useState(DEFAULT_PRICE)
   const [slot, setSlot] = useState(0)
+  const [menuOpen, setMenuOpen] = useState(false)
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    return () => { document.body.style.overflow = '' }
+  }, [menuOpen])
   const selected = categories.find((c) => c.key === selKey)
   // Start the builder at what the default category really costs, once that's known.
   useEffect(() => { if (selected) setPrice(roundPrice(selected.fromPrice)) }, [data]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -73,7 +78,7 @@ export default function Landing() {
             <span className="lp-logo" aria-hidden="true">R</span>
             <span>run my errands</span>
           </Link>
-          <nav aria-label="Main">
+          <nav aria-label="Main" className="lp-nav-desktop">
             <a href="#categories">{L.navServices}</a>
             <a href="#how">{L.navHow}</a>
             <div className="lp-lang">
@@ -83,7 +88,32 @@ export default function Landing() {
             <Link to="/login">{L.navLogin}</Link>
             <Link to="/register?role=GIVER" className="lp-nav-giver">{L.navGiver}</Link>
           </nav>
+          <button type="button" className="lp-burger" aria-label="Menu" aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(true)}>
+            <span /><span /><span />
+          </button>
         </div>
+        {menuOpen && (
+          <div className="lp-drawer" role="dialog" aria-modal="true">
+            <div className="lp-drawer-head">
+              <Link to="/welcome" className="lp-brand" onClick={() => setMenuOpen(false)}>
+                <span className="lp-logo" aria-hidden="true">R</span>
+                <span>run my errands</span>
+              </Link>
+              <div className="lp-lang">
+                <button className={lang === 'en' ? 'active' : ''} onClick={() => setLang('en')}>EN</button>
+                <button className={lang === 'mk' ? 'active' : ''} onClick={() => setLang('mk')}>МК</button>
+              </div>
+              <button type="button" className="lp-drawer-close" aria-label="Close" onClick={() => setMenuOpen(false)}>×</button>
+            </div>
+            <nav className="lp-drawer-nav" aria-label="Main">
+              <a href="#categories" onClick={() => setMenuOpen(false)}>{L.navServices}</a>
+              <a href="#how" onClick={() => setMenuOpen(false)}>{L.navHow}</a>
+              <Link to="/login" onClick={() => setMenuOpen(false)}>{L.navLogin}</Link>
+            </nav>
+            <Link to="/register?role=GIVER" className="lp-drawer-cta" onClick={() => setMenuOpen(false)}>{L.navGiver}</Link>
+          </div>
+        )}
       </header>
 
       <section id="top" className="lp-hero">
