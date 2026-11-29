@@ -49,6 +49,10 @@ export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
 
   return (
     <div className="auth">
+      <button className="auth-lang" onClick={() => setLang(lang === 'en' ? 'mk' : 'en')}
+        aria-label={lang === 'en' ? 'Switch to Macedonian' : 'Switch to English'}>
+        <span aria-hidden="true">🌐</span> {lang === 'en' ? 'МК' : 'EN'}
+      </button>
       <section className="auth-hero">
         <Link to="/welcome" className="auth-brand"><span className="auth-logo">R</span>{t.appName}</Link>
         <div>
@@ -60,7 +64,6 @@ export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
       </section>
 
       <section className="auth-panel">
-        <button className="auth-lang" onClick={() => setLang(lang === 'en' ? 'mk' : 'en')}>{lang === 'en' ? 'МК' : 'EN'}</button>
         <form className="auth-form" onSubmit={submit}>
           <div className="auth-tabs">
             <NavLink to={`/login${query}`} replace>{t.auth.signIn}</NavLink>

@@ -61,7 +61,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .narrow { max-width: 420px; margin: 40px auto; }
 
 /* Auth (sign in / create account) - split screen */
-.auth { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.auth { position: relative; min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
 /* Hero matches the landing page's lime. */
 .auth-hero { background: var(--accent); color: #fff; padding: 56px 60px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
 .auth-brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; letter-spacing: -0.03em; color: #fff; align-self: flex-start; }
@@ -83,7 +83,8 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .scene-tail { animation: none; } .helper-card { transition: none; } }
 @media (max-width: 520px) { .helper-card { margin: 0 -6px; padding: 5px 5px 8px; border-radius: 12px; } .helper-card figcaption { font-size: 11px; } }
 .auth-panel { position: relative; display: grid; place-items: center; padding: 40px 24px; }
-.auth-lang { position: absolute; top: 20px; right: 24px; border-radius: 999px; font-weight: 800; font-size: 13px; }
+.auth-lang { position: absolute; top: 16px; right: 20px; z-index: 10; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: var(--card, #fff); border: 1px solid var(--line, #e2e2e2); color: var(--ink, #111); font-weight: 700; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); cursor: pointer; }
+.auth-lang:hover { border-color: var(--accent); color: var(--accent); }
 .auth-form { width: 100%; max-width: 410px; }
 .auth-form > * + * { margin-top: 16px; }
 .auth-form label { font-size: 13px; }
@@ -115,7 +116,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   .auth-brand { align-self: center; font-size: 20px; gap: 10px; }
   .auth-logo { width: 36px; height: 36px; font-size: 16px; }
   .auth-panel { padding: 28px 20px 32px; place-items: start center; }
-  .auth-lang { top: 14px; right: 16px; padding: 6px 12px; font-size: 12px; }
+  .auth-lang { top: 12px; right: 12px; padding: 5px 11px; font-size: 12px; }
   .auth-form { max-width: 440px; }
   .auth-tabs { margin-bottom: 20px; }
 }
