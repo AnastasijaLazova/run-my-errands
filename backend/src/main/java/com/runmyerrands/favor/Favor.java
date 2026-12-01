@@ -39,6 +39,10 @@ public class Favor {
 
     private BigDecimal budget;
 
+    /** Cash the Giver is expected to front for items/bills; reimbursed in cash on handoff. */
+    @Column(name = "estimated_expenses")
+    private BigDecimal estimatedExpenses;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Status status = Status.OPEN;

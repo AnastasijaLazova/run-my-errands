@@ -89,7 +89,7 @@ export const en = {
   },
   bdetail: {
     back: '← Back to my bookings', yourRequest: 'Your request', theRequest: 'The request', forCategory: (c: string) => `for ${c.toLowerCase()}`,
-    away: (km: string) => `${km} away`, yourPrice: 'Your price', asks: (name: string) => `${name} asks`, agreed: 'Agreed price', distance: 'Distance',
+    away: (km: string) => `${km} away`, yourPrice: 'Your price', asks: (name: string) => `${name} asks`, agreed: 'Agreed price', distance: 'Distance', estExpenses: 'Est. items / bill (cash on handoff)',
     categories: 'Categories & prices', note: 'Note', details: 'Details', from: 'From', anyTime: 'As soon as possible',
     hiddenName: 'Name shown once you accept', profile: 'View full profile',
     trust: { LOW: 'Low', MEDIUM: 'Medium', HIGH: 'High' } as Record<'LOW' | 'MEDIUM' | 'HIGH', string>,
@@ -144,6 +144,8 @@ export const en = {
     details: '4 · Description', titleLabel: 'Short title', titlePlaceholder: 'e.g. Pick up a prescription',
     descPlaceholder: "Two bags from the pharmacy on Partizanska - prescription is already paid for, just needs collecting before 6pm. I'm on the 4th floor, no lift.",
     neighbourhood: 'Location', privacy: 'Exact address and phone are revealed only after the Giver accepts.',
+    estExpenses: 'Estimated item / bill cost (MKD)',
+    estExpensesHint: 'The Giver pays this out of pocket and you reimburse them in cash on handoff, on top of the favor price.',
     cancel: 'Cancel', submit: 'Post & see matches',
   },
   gdash: {

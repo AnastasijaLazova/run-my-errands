@@ -147,6 +147,7 @@ export default function BookingDetail() {
               <dl className="price-rows">
                 {!isGiver && f?.budget != null && <><dt>{t.bdetail.yourPrice}</dt><dd>{f.budget} MKD</dd></>}
                 {b.price != null && <><dt>{isGiver || !g ? t.bdetail.agreed : t.bdetail.asks(g.displayName.split(' ')[0])}</dt><dd>{b.price} MKD</dd></>}
+                {f?.estimatedExpenses != null && <><dt>{t.bdetail.estExpenses}</dt><dd>~{f.estimatedExpenses} MKD</dd></>}
                 {kmText && <><dt>{t.bdetail.distance}</dt><dd>{kmText}</dd></>}
               </dl>
 

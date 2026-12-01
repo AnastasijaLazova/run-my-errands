@@ -17,18 +17,18 @@ export interface Landing {
   givers: { name: string; neighbourhood: string; ratingAvg: number; ratingCount: number; fromPrice: number }[]
   reviews: { authorName: string; stars: number; text: string; categoryKey: string; categoryNameEn: string; categoryNameMk: string }[]
 }
-export interface Category { id: number; key: string; nameEn: string; nameMk: string; trustTier: 'LOW' | 'MEDIUM' | 'HIGH' }
+export interface Category { id: number; key: string; nameEn: string; nameMk: string; trustTier: 'LOW' | 'MEDIUM' | 'HIGH'; expensesExpected: boolean }
 
 export interface Favor {
   id: number; requesterId: number; categoryId: number; categoryNameEn: string; categoryNameMk: string
   title: string; description: string | null; neighbourhood: string
-  whenType: 'ASAP' | 'SCHEDULED'; whenAt: string | null; budget: number | null
+  whenType: 'ASAP' | 'SCHEDULED'; whenAt: string | null; budget: number | null; estimatedExpenses: number | null
   status: 'OPEN' | 'BOOKED' | 'CLOSED' | 'CANCELLED'; visibility: string; createdAt: string
 }
 
 export interface CreateFavorInput {
   categoryId: number; title: string; description?: string; neighbourhood?: string
-  whenType?: 'ASAP' | 'SCHEDULED'; whenAt?: string; budget?: number
+  whenType?: 'ASAP' | 'SCHEDULED'; whenAt?: string; budget?: number; estimatedExpenses?: number
 }
 
 /** The category can't change after posting. */

@@ -63,6 +63,7 @@ export default function PostFavor() {
     !editId && (prefillWhen === 'tomorrow' || prefillWhen === 'week') ? prefillWhen : 'now')
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
+  const [estimatedExpenses, setEstimatedExpenses] = useState<string>('')
   // Prefilled with where the requester lives; editable when the errand is somewhere else.
   const [neighbourhood, setNeighbourhood] = useState(me?.neighbourhood ?? '')
   const [agreed, setAgreed] = useState(true)
@@ -83,6 +84,7 @@ export default function PostFavor() {
     setDescription(favor.description ?? '')
     setNeighbourhood(favor.neighbourhood)
     if (favor.budget != null) setPrice(Math.min(PRICE_MAX, Math.max(PRICE_MIN, favor.budget)))
+    if (favor.estimatedExpenses != null) setEstimatedExpenses(String(favor.estimatedExpenses))
     setSlotKey(favor.whenType === 'SCHEDULED' && favor.whenAt ? 'current' : 'now')
   }, [favor])
 
@@ -93,6 +95,8 @@ export default function PostFavor() {
   }, [t, lang, favor])
   const selectedCategory = categoryId ?? categories?.[0]?.id ?? null
   const visibleCategories = editId ? categories?.filter((c) => c.id === selectedCategory) : categories
+  const selected = categories?.find((c) => c.id === selectedCategory)
+  const needsExpenses = !!selected?.expensesExpected
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -100,6 +104,7 @@ export default function PostFavor() {
     const slot = slots.find((s) => s.key === slotKey)!
     setError(null)
     setSaving(true)
+    const expensesNum = needsExpenses && estimatedExpenses ? Number(estimatedExpenses) : undefined
     try {
       if (editId) {
         await favorsApi.update(editId, {
@@ -107,6 +112,7 @@ export default function PostFavor() {
           description,
           neighbourhood,
           ...(priceTouched ? { budget: price } : {}),
+          ...(expensesNum !== undefined ? { estimatedExpenses: expensesNum } : {}),
           ...(slot.key === 'current' ? {} : { whenType: slot.start ? 'SCHEDULED' : 'ASAP', whenAt: slot.start?.toISOString() }),
         })
         navigate(`/favors/${editId}/matches`)
@@ -117,6 +123,7 @@ export default function PostFavor() {
         title,
         description: description || undefined,
         budget: price,
+        ...(expensesNum !== undefined ? { estimatedExpenses: expensesNum } : {}),
         neighbourhood,
         whenType: slot.start ? 'SCHEDULED' : 'ASAP',
         whenAt: slot.start?.toISOString(),
@@ -203,6 +210,17 @@ export default function PostFavor() {
             <NeighbourhoodInput id="pf-hood" value={neighbourhood} onChange={setNeighbourhood} required />
           </div>
         </div>
+        {needsExpenses && (
+          <div className="post-expenses">
+            <label htmlFor="pf-exp">{t.post.estExpenses}</label>
+            <input
+              id="pf-exp" type="number" inputMode="numeric" min={0} step={50}
+              value={estimatedExpenses} onChange={(e) => setEstimatedExpenses(e.target.value)}
+              placeholder="0"
+            />
+            <p className="muted small">{t.post.estExpensesHint}</p>
+          </div>
+        )}
         <textarea
           className="post-desc" rows={4} maxLength={2000} value={description} onChange={(e) => setDescription(e.target.value)}
           placeholder={t.post.descPlaceholder} aria-label={t.post.details}

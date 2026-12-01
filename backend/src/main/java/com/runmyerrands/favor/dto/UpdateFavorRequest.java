@@ -11,4 +11,5 @@ public record UpdateFavorRequest(
         @Size(max = 2000) String description,
         @Size(max = 120) String neighbourhood,
         String whenType, Instant whenAt,
-        @PositiveOrZero @Digits(integer = 8, fraction = 2) BigDecimal budget) {}
+        @PositiveOrZero @Digits(integer = 8, fraction = 2) BigDecimal budget,
+        @PositiveOrZero @Digits(integer = 8, fraction = 2) BigDecimal estimatedExpenses) {}

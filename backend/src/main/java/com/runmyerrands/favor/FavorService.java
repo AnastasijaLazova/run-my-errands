@@ -39,6 +39,7 @@ public class FavorService {
         boolean hasOwn = request.neighbourhood() != null && !request.neighbourhood().isBlank();
         favor.setNeighbourhood(hasOwn ? request.neighbourhood().trim() : requester.getNeighbourhood());
         favor.setBudget(request.budget());
+        favor.setEstimatedExpenses(category.isExpensesExpected() ? request.estimatedExpenses() : null);
         favor.setWhenAt(request.whenAt());
         if (request.whenType() != null) favor.setWhenType(parseWhenType(request.whenType()));
         return FavorDto.from(favorRepository.save(favor));
@@ -52,6 +53,9 @@ public class FavorService {
         if (request.description() != null) favor.setDescription(request.description());
         if (request.neighbourhood() != null && !request.neighbourhood().isBlank()) favor.setNeighbourhood(request.neighbourhood().trim());
         if (request.budget() != null) favor.setBudget(request.budget());
+        if (request.estimatedExpenses() != null && favor.getCategory().isExpensesExpected()) {
+            favor.setEstimatedExpenses(request.estimatedExpenses());
+        }
         if (request.whenType() != null) {
             Favor.WhenType whenType = parseWhenType(request.whenType());
             favor.setWhenType(whenType);
