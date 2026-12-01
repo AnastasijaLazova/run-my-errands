@@ -61,7 +61,11 @@ export default function RequesterDashboard() {
   const { me } = useAuth()
   const { t, lang } = useI18n()
   const { data, loading, error, refresh } = useAsync(() => meApi.requesterDashboard())
-  useLiveRefresh(refresh)
+  // Users who are also givers land here too, so bookings where they are the giver need a place on this page.
+  const giverDash = useAsync(() => (me?.giver ? meApi.giverDashboard() : Promise.resolve(null)), [me?.giver])
+  useLiveRefresh(() => { refresh(); giverDash.refresh() })
+  const incoming = giverDash.data?.requests ?? []
+  const upcoming = giverDash.data?.upcoming ?? []
 
   const live = data?.requests.filter((r) => !r.booking && r.favorStatus === 'OPEN').length ?? 0
   const confirmed = data?.requests.filter((r) => r.booking?.status === 'CONFIRMED').length ?? 0
@@ -113,6 +117,38 @@ export default function RequesterDashboard() {
             </section>
 
             <div className="side-col">
+              {(incoming.length > 0 || upcoming.length > 0) && (
+                <aside className="card side-card">
+                  {incoming.length > 0 && <h3>{t.gdash.requestsForYou}</h3>}
+                  {incoming.map((r) => (
+                    <div key={r.bookingId} className="person-box">
+                      <span className="avatar dark">{initials(r.requesterName ?? '')}</span>
+                      <div className="request-text">
+                        <strong>{r.requesterName}</strong>
+                        <div className="muted small">
+                          {lang === 'mk' ? r.categoryNameMk : r.categoryNameEn} · {formatWhen(t, lang, r.whenType === 'SCHEDULED' ? r.whenAt : null)}
+                          {r.price != null && ` · ${formatDen(r.price)} ${t.dash.den}`}
+                        </div>
+                      </div>
+                      <Link to={`/bookings/${r.bookingId}`} className="button primary">{t.gdash.open}</Link>
+                    </div>
+                  ))}
+                  {upcoming.length > 0 && <h3>{t.gdash.upcoming}</h3>}
+                  {upcoming.map((u) => (
+                    <div key={u.bookingId} className="person-box">
+                      <span className="avatar dark">{initials(u.requesterName ?? '')}</span>
+                      <div className="request-text">
+                        <strong>{u.favorTitle}</strong>
+                        <div className="muted small">
+                          {u.requesterName} · {formatWhen(t, lang, u.whenType === 'SCHEDULED' ? u.whenAt : null)}
+                        </div>
+                      </div>
+                      <Link to={`/bookings/${u.bookingId}`} className="button">{t.gdash.open}</Link>
+                    </div>
+                  ))}
+                  <Link to="/giver" className="button block">{t.nav.giverHome}</Link>
+                </aside>
+              )}
               {me && !me.giver && (
                 <aside className="card side-card become-giver">
                   <span className="eyebrow">{t.dash.becomeGiverEyebrow}</span>
