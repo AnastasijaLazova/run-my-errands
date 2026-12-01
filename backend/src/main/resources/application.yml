@@ -12,9 +12,6 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
-    # Re-align the schema-history checksums before migrating. Needed because V1 had a few MK label
-    # edits applied in place; without this, deployed DBs fail validation with a checksum mismatch.
-    repair-on-migrate: true
 
 server:
   port: ${PORT:8080}

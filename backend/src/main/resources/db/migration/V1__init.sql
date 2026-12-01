@@ -24,7 +24,7 @@ INSERT INTO categories (key, name_en, name_mk, trust_tier) VALUES
  ('pet_care',       'Pet care (walk / feed / clean)', 'Нега на миленици',    'LOW'),
  ('bill_payment',   'Bill payment / errands',         'Плаќање сметки',      'HIGH'),
  ('pharmacy',       'Pharmacy pickup',                'Подигање лекови',     'MEDIUM'),
- ('yard_work',      'Yard work',                      'Задачи во дворот',    'LOW'),
+ ('yard_work',      'Yard work',                      'Дворни работи',       'LOW'),
  ('babysitting',    'Babysitting',                    'Чување деца',         'HIGH'),
  ('housework',      'Housework',                      'Домашни работи',      'MEDIUM'),
  ('shopping',       'Shopping',                       'Купување',            'LOW'),
@@ -33,7 +33,7 @@ INSERT INTO categories (key, name_en, name_mk, trust_tier) VALUES
  ('tutoring',       'Tutoring / mentoring',           'Учење / менторство',  'MEDIUM'),
  ('vehicle_repair', 'Car / bike repair',              'Поправка на возила',  'LOW'),
  ('it_fixes',       'IT / network fixes',             'IT поправки',         'LOW'),
- ('laundry',        'Laundry drop-off',               'Хемиско чистење',     'LOW');
+ ('laundry',        'Laundry drop-off',               'Перална',             'LOW');
 
 CREATE TABLE giver_profiles (
     user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
